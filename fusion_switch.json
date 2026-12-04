@@ -1,0 +1,25 @@
+{
+  "Switch": {
+    "GraphFusion": {
+      "SoftmaxFusionPass": "on",
+      "ASoftmaxFusionPass": "on",
+      "softmaxTransFusionPass": "on",
+      "BatchMatMulTransposeFusionPass": "on",
+      "ConfusionTransposeNzFusionPass": "on",
+      "BatchMatMulToBatchmatmulV3FusionPass": "on",
+      "BatchMatMulNanoFusionPass": "on",
+      "CastRemoveFusionPass": "on",
+      "RemoveCastFusionPass": "on",
+      "ForceFp16CastFusionPass": "on",
+      "MulAddFusionPass": "on",
+      "MulSquareFusionPass": "on",
+      "MatMulTransposeWeightFusionPass": "on",
+      "MatMulUnsqueezeSqueezeFusionPass": "on"
+    },
+    "UBFusion": {
+      "AutomaticUbFusion": "on",
+      "TbeReduceElemwiseFusionPass": "on",
+      "TbeMultiOutputFusionPass": "on"
+    }
+  }
+}

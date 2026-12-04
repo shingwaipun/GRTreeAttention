@@ -1,0 +1,9 @@
+# Install PyTorch, torch_npu, and TorchAir for your Ascend/CANN stack first.
+transformers==4.57.6
+tokenizers==0.22.2
+safetensors==0.7.0
+
+# Accuracy evaluation and Parquet input
+numpy==1.26.4
+pandas==2.3.3
+pyarrow==22.0.0
