@@ -38,7 +38,7 @@ python -m pip install -r requirements.txt
 
 Other versions of these packages are untested and may work with your setup.
 
-Keep `fusion_switch.json` next to `treeattention.py`. Download an OpenOneRec
+Keep `fusion_switch.json` next to `treeattention_backend.py`. Download an OpenOneRec
 checkpoint and its tokenizer to a local directory. The examples below use
 the [OneRec-1.7B checkpoint](https://huggingface.co/OpenOneRec/OneRec-1.7B).
 
@@ -89,8 +89,9 @@ NDCG in `results/ad-10k/OneRec-1.7B/ad/test_generated.json` for this example.
 
 | File | Purpose |
 | --- | --- |
-| [`treeattention.py`](treeattention.py) | Loads OpenOneRec and implements NPU prefill, the static KV cache, and TorchAir-compiled Tree Attention beam search. Its command-line entry point runs inference five times after initialization and profiles the third run. |
-| [`evaluate_sid.py`](evaluate_sid.py) | Reads the selected OpenOneRec-RecIF test samples, builds prompts, generates ranked SID predictions with Tree Attention, and compares them with the ground truth. Writes predictions and metrics such as Pass@32, Recall@32, and NDCG to `test_generated.json`. |
+| [`treeattention.py`](treeattention.py) | Runs the latency profiling script. It imports the backend, runs inference five times after initialization, and profiles the third run. |
+| [`treeattention_backend.py`](treeattention_backend.py) | Inference backend. The latency profiling script and accuracy evaluating script both import `TreeAttentionGenerator` from this module. |
+| [`evaluate_sid.py`](evaluate_sid.py) | Reads the selected OpenOneRec-RecIF test samples, builds prompts, generates ranked SID predictions with Tree Attention, and compares them with the ground truth. Outputs predictions and metrics such as Pass@32, Recall@32, and NDCG to `test_generated.json`. |
 | [`launch_latency.sh`](launch_latency.sh) | Runs the profiling entry point in `treeattention.py` with the selected model, prompt, beam width, and prompt-length buckets. |
 | [`launch_accuracy.sh`](launch_accuracy.sh) | Splits the evaluation samples across NPUs and runs `evaluate_sid.py` for each shard. Calls `aggregate_shards.py` once all nonempty shards have finished and written their final results. |
 | [`aggregate_shards.py`](aggregate_shards.py) | Combines per-shard metrics, weighting each shard by its valid sample count. Writes `global_aggregated_summary.json` by default. |

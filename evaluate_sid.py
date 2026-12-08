@@ -19,7 +19,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
-from treeattention import TreeAttentionGenerator
+from treeattention_backend import TreeAttentionGenerator
 
 SID_PATTERN = re.compile(r"<s_a_\d+>\s*<s_b_\d+>\s*<s_c_\d+>")
 SID_TOKENS_PER_ITEM = 3
